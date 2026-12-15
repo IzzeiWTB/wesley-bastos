@@ -58,18 +58,18 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
 
       sphereGeo = new THREE.SphereGeometry(2.15, 22, 16);
       sphereMat = new THREE.MeshBasicMaterial({
-        color: 0x00f0ff,
+        color: 0x10b981,
         wireframe: true,
         transparent: true,
-        opacity: 0.22
+        opacity: 0.2
       });
       globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
       eqGeo = new THREE.TorusGeometry(2.38, 0.015, 8, 96);
       eqMat = new THREE.MeshBasicMaterial({
-        color: 0xff4d1a,
+        color: 0xf59e0b,
         transparent: true,
-        opacity: 0.45
+        opacity: 0.42
       });
       const eqRing = new THREE.Mesh(eqGeo, eqMat);
       eqRing.rotation.x = Math.PI / 2;
@@ -83,7 +83,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
       });
       dotGeo = new THREE.BufferGeometry();
       dotGeo.setAttribute("position", new THREE.BufferAttribute(nodePositions, 3));
-      dotMat = new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.14 });
+      dotMat = new THREE.PointsMaterial({ color: 0x10b981, size: 0.14 });
       globeGroup.add(new THREE.Points(dotGeo, dotMat));
     } catch {
       useWebGL = false;
@@ -101,7 +101,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
 
     const resizeGlobe = () => {
       const w = stage.clientWidth || 520;
-      const h = stage.clientHeight || 490;
+      const h = stage.clientHeight || 460;
       if (useWebGL && renderer && camera) {
         renderer.setSize(w, h, false);
         camera.aspect = w / Math.max(h, 1);
@@ -155,7 +155,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
       }
 
       const w = stage.clientWidth || 520;
-      const h = stage.clientHeight || 490;
+      const h = stage.clientHeight || 460;
 
       if (useWebGL && renderer && scene && camera && globeGroup) {
         globeGroup.rotation.set(rotX, rotY, 0);
@@ -177,7 +177,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
         const ctx = canvas.getContext("2d");
         if (ctx) {
           ctx.clearRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(0, 240, 255, 0.25)";
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.25)";
           ctx.beginPath();
           ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.34, 0, Math.PI * 2);
           ctx.stroke();
@@ -221,7 +221,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
 
   return (
     <div className="globe-stage" ref={stageRef}>
-      <canvas ref={canvasRef} id="globe-canvas" aria-label="Globo 3D interativo de tecnologias" />
+      <canvas ref={canvasRef} className="globe-canvas" aria-label="Globo 3D interativo de tecnologias" />
       <div className="globe-labels">
         {items.map((item, idx) => (
           <button
@@ -240,7 +240,6 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
           </button>
         ))}
       </div>
-      <p className="globe-hint">Arraste para girar e clique em uma tecnologia</p>
     </div>
   );
 }

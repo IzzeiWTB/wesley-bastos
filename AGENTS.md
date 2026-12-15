@@ -28,6 +28,15 @@ npm run start   # servidor local de produção
 - Nunca expor a URL privada do Render do Clareza — manter apenas `https://controle-despesas-mensais-rho.vercel.app/`.
 - Manter `NORIA` (`https://www.noriasync.com.br`) como projeto principal (*Co-Fundador*) e graduação `UniVassouras (Ago 2023 – Ago 2027)`.
 
-## 5. Estado Atual & O Que Finalizar
-- **Feito e verificado (`https://wesley-bastos.vercel.app`):** deploy de produção `READY` na Vercel, `HTTP 200` verificado em `/`, `/opengraph-image`, `/curriculo.pdf` e `POST /api/chat`, e capturas desktop (`1440×900`) / mobile (`390×844`) validadas sem overflow.
+## 5. Em Andamento Agora (Redesign V3 — Obsidian Precision)
+- **Status:** `Em execução — preparando dependências e arquitetura V3` (`lucide-react` + `framer-motion`).
+- **Escopo V3 em construção:**
+  - Novo tema **Obsidian Precision** (`Plus Jakarta Sans` + `JetBrains Mono`, `#09090b` + `#10b981`) com alternância `PT-BR / EN`, lente **Recrutador / Cliente B2B** e `HeroField3D`.
+  - **Simulador ao vivo da NORIA** direto na home (cenários -> IA SDR `< 30s` -> CRM Kanban -> handoff 1 clique).
+  - **Páginas `/projetos/[slug]`** com `ArchitectureExplorer` clicável e `/projetos/[slug]/opengraph-image`.
+  - **Rota `/api/status`** (health/latência em `ms` de produção com cache `s-maxage=300`) + Concierge IA bilíngue (`/api/chat`).
+- **Como continuar:** rodar `npm install lucide-react framer-motion`, implementar arquivos V3, validar `npm run build` + smoke test local, enviar para `main` de `IzzeiWTB/wesley-bastos` (auto-deploy Vercel), verificar rotas e capturas desktop/mobile e atualizar esta seção para concluído.
+
+## 6. Estado Base Anterior & O Que Finalizar
+- **Feito e verificado anteriormente (`https://wesley-bastos.vercel.app`):** deploy V2 `READY` na Vercel, `HTTP 200` em `/`, `/opengraph-image`, `/curriculo.pdf` e `POST /api/chat`.
 - **Opcional agora:** adicionar `GEMINI_API_KEY` nas Environment Variables do projeto `wesley-bastos` na Vercel e atualizar os links do LinkedIn/GitHub/CV para `https://wesley-bastos.vercel.app`.

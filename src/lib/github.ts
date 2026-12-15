@@ -7,11 +7,18 @@ export interface GitHubRepoSummary {
   pushedAt: string;
 }
 
+export interface LanguageStat {
+  name: string;
+  count: number;
+  pct: number;
+}
+
 export interface GitHubTelemetry {
   source: "live" | "fallback";
   publicRepos: number;
   followers: number;
   topLanguages: string[];
+  languageBreakdown: LanguageStat[];
   recentRepos: GitHubRepoSummary[];
   syncedAt: string;
 }
@@ -26,10 +33,10 @@ const FALLBACK_REPOS: GitHubRepoSummary[] = [
     pushedAt: "2026-12-15"
   },
   {
-    name: "Portfolio",
-    description: "Versão estática em Three.js/HTML/CSS publicada no GitHub Pages.",
-    language: "JavaScript",
-    url: "https://github.com/IzzeiWTB/Portfolio",
+    name: "wesley-bastos",
+    description: "Portfólio interativo em Next.js 15, Three.js, Telemetria ao Vivo e Concierge IA na Vercel.",
+    language: "TypeScript",
+    url: "https://github.com/IzzeiWTB/wesley-bastos",
     stars: 0,
     pushedAt: "2026-12-15"
   },
@@ -87,7 +94,7 @@ export async function getGitHubTelemetry(): Promise<GitHubTelemetry> {
         next: { revalidate: 3600 },
         signal: AbortSignal.timeout(4000)
       }),
-      fetch("https://api.github.com/users/IzzeiWTB/repos?sort=pushed&per_page=10", {
+      fetch("https://api.github.com/users/IzzeiWTB/repos?sort=pushed&per_page=15", {
         headers,
         next: { revalidate: 3600 },
         signal: AbortSignal.timeout(4000)
@@ -103,43 +110,61 @@ export async function getGitHubTelemetry(): Promise<GitHubTelemetry> {
 
     const ownRepos = rawRepos.filter((r) => !r.fork && r.name.toLowerCase() !== "izzeiwtb");
     const langCounts = new Map<string, number>();
+    let totalWithLang = 0;
+
     for (const repo of ownRepos) {
       if (repo.language) {
         langCounts.set(repo.language, (langCounts.get(repo.language) ?? 0) + 1);
+        totalWithLang += 1;
       }
     }
 
-    const topLanguages = [...langCounts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([lang]) => lang);
+    const sortedLangs = [...langCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const languageBreakdown: LanguageStat[] = sortedLangs.map(([name, count]) => ({
+      name,
+      count,
+      pct: totalWithLang > 0 ? Math.round((count / totalWithLang) * 100) : 25
+    }));
 
-    const recentRepos: GitHubRepoSummary[] = (ownRepos.length > 0 ? ownRepos : [])
-      .slice(0, 6)
-      .map((r) => ({
-        name: r.name,
-        description: r.description || "Repositório público no GitHub de Wesley Bastos.",
-        language: r.language || "Multi-stack",
-        url: r.html_url,
-        stars: r.stargazers_count ?? 0,
-        pushedAt: (r.pushed_at || "").slice(0, 10)
-      }));
+    const topLanguages = sortedLangs.map(([lang]) => lang);
+
+    const recentRepos: GitHubRepoSummary[] = ownRepos.slice(0, 6).map((r) => ({
+      name: r.name,
+      description: r.description || "Repositório público no GitHub de Wesley Bastos.",
+      language: r.language || "Multi-stack",
+      url: r.html_url,
+      stars: r.stargazers_count ?? 0,
+      pushedAt: (r.pushed_at || "").slice(0, 10)
+    }));
 
     return {
       source: "live",
-      publicRepos: user.public_repos ?? 38,
+      publicRepos: user.public_repos ?? 39,
       followers: user.followers ?? 0,
-      topLanguages:
-        topLanguages.length > 0 ? topLanguages : ["TypeScript", "Java", "Python", "JavaScript"],
+      topLanguages: topLanguages.length > 0 ? topLanguages : ["TypeScript", "Java", "Python", "JavaScript"],
+      languageBreakdown:
+        languageBreakdown.length > 0
+          ? languageBreakdown
+          : [
+              { name: "TypeScript", count: 4, pct: 40 },
+              { name: "Java", count: 3, pct: 30 },
+              { name: "Python", count: 3, pct: 30 }
+            ],
       recentRepos: recentRepos.length > 0 ? recentRepos : FALLBACK_REPOS,
       syncedAt: new Date().toISOString()
     };
   } catch {
     return {
       source: "fallback",
-      publicRepos: 38,
+      publicRepos: 39,
       followers: 0,
-      topLanguages: ["Java", "Python", "TypeScript", "Next.js"],
+      topLanguages: ["Java", "Python", "TypeScript", "JavaScript"],
+      languageBreakdown: [
+        { name: "TypeScript", count: 4, pct: 36 },
+        { name: "Java", count: 3, pct: 28 },
+        { name: "Python", count: 2, pct: 18 },
+        { name: "JavaScript", count: 2, pct: 18 }
+      ],
       recentRepos: FALLBACK_REPOS,
       syncedAt: new Date().toISOString()
     };

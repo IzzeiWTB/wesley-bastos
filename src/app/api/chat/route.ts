@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { Lang, Lens } from "@/data/portfolio";
 import { runConcierge } from "@/lib/concierge";
 
 interface ChatBody {
   message?: unknown;
   history?: unknown;
+  lang?: unknown;
+  lens?: unknown;
 }
 
 export async function POST(request: NextRequest) {
@@ -25,6 +28,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const lang: Lang = body.lang === "en" ? "en" : "pt";
+  const lens: Lens = body.lens === "client" ? "client" : "recruiter";
+
   const history: Array<{ role: "user" | "assistant"; content: string }> = [];
   if (Array.isArray(body.history)) {
     for (const item of body.history.slice(-6)) {
@@ -43,7 +49,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const result = await runConcierge(rawMessage, history);
+  const result = await runConcierge(rawMessage, history, lang, lens);
   return NextResponse.json(result, {
     status: 200,
     headers: { "Cache-Control": "no-store" }
