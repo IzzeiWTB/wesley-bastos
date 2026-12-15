@@ -28,15 +28,10 @@ npm run start   # servidor local de produção
 - Nunca expor a URL privada do Render do Clareza — manter apenas `https://controle-despesas-mensais-rho.vercel.app/`.
 - Manter `NORIA` (`https://www.noriasync.com.br`) como projeto principal (*Co-Fundador*) e graduação `UniVassouras (Ago 2023 – Ago 2027)`.
 
-## 5. Em Andamento Agora (Redesign V3 — Obsidian Precision)
-- **Status:** `Em execução — preparando dependências e arquitetura V3` (`lucide-react` + `framer-motion`).
-- **Escopo V3 em construção:**
-  - Novo tema **Obsidian Precision** (`Plus Jakarta Sans` + `JetBrains Mono`, `#09090b` + `#10b981`) com alternância `PT-BR / EN`, lente **Recrutador / Cliente B2B** e `HeroField3D`.
-  - **Simulador ao vivo da NORIA** direto na home (cenários -> IA SDR `< 30s` -> CRM Kanban -> handoff 1 clique).
-  - **Páginas `/projetos/[slug]`** com `ArchitectureExplorer` clicável e `/projetos/[slug]/opengraph-image`.
-  - **Rota `/api/status`** (health/latência em `ms` de produção com cache `s-maxage=300`) + Concierge IA bilíngue (`/api/chat`).
-- **Como continuar:** rodar `npm install lucide-react framer-motion`, implementar arquivos V3, validar `npm run build` + smoke test local, enviar para `main` de `IzzeiWTB/wesley-bastos` (auto-deploy Vercel), verificar rotas e capturas desktop/mobile e atualizar esta seção para concluído.
-
-## 6. Estado Base Anterior & O Que Finalizar
-- **Feito e verificado anteriormente (`https://wesley-bastos.vercel.app`):** deploy V2 `READY` na Vercel, `HTTP 200` em `/`, `/opengraph-image`, `/curriculo.pdf` e `POST /api/chat`.
+## 5. Estado Atual (V3 — Obsidian Precision em Produção) & O Que Finalizar
+- **Feito e verificado (`https://wesley-bastos.vercel.app`, commit `c420f26`):**
+  - Redesign completo **Obsidian Precision** (`Plus Jakarta Sans` + `JetBrains Mono`, `#09090b` + `#10b981`) com alternância `PT-BR / EN`, lente **Recrutador / Cliente B2B**, paleta `Ctrl+K` e `HeroField3D`.
+  - **Simulador ao vivo da NORIA** (`src/components/NoriaSimulator.tsx`) + **9 páginas `/projetos/[slug]`** com `ArchitectureExplorer` clicável e `/projetos/[slug]/opengraph-image`.
+  - **Telemetria ao vivo (`/api/status`)** + GitHub ISR (`src/lib/github.ts`) + Concierge IA bilíngue (`/api/chat`).
+  - Verificado `HTTP 200` em `/`, `/projetos/noria`, `/projetos/noria/opengraph-image`, `/api/status`, `/api/chat` e `/curriculo.pdf`, com prints desktop (`1440×900`) e mobile (`390×844`) validados.
 - **Opcional agora:** adicionar `GEMINI_API_KEY` nas Environment Variables do projeto `wesley-bastos` na Vercel e atualizar os links do LinkedIn/GitHub/CV para `https://wesley-bastos.vercel.app`.
