@@ -39,6 +39,19 @@ export function answerPortfolioQuestion(
     };
   }
 
+  if (/(estudio|multiagente|multi-agent|agentes|paperclip|canais dark|shorts|criativos)/.test(q)) {
+    return {
+      reply:
+        lang === "en"
+          ? "Estúdio IA is Wesley's multi-agent content and creative studio: 5 specialized agents (CEO Strategist, CMO Growth, CTO Producer, CFO QA Compliance, SDR B2B) orchestrated over a custom Streamable HTTP MCP server, across Dark Channels & Shorts and an AI Creative Agency for B2B, with human approval at critical checkpoints."
+          : "O Estúdio IA é o estúdio de conteúdo e criativos multiagente do Wesley: 5 agentes especializados (CEO Estrategista, CMO Growth, CTO Produtor, CFO QA Compliance e SDR B2B) orquestrados por um servidor MCP Streamable HTTP próprio, nas frentes Canais Dark & Shorts e Agência IA & Criativos B2B, com aprovação humana nos pontos críticos.",
+      mode: "verified-kb",
+      links: [
+        { label: lang === "en" ? "Estúdio IA Case Study" : "Estudo de Caso Estúdio IA", href: "/projetos/estudio-ia" }
+      ]
+    };
+  }
+
   if (/(clareza|despesa|pluggy|muse|finance|capacitor|apk|open finance)/.test(q)) {
     return {
       reply:
