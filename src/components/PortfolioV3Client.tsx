@@ -22,6 +22,7 @@ import {
   X
 } from "lucide-react";
 import {
+  ESTUDIO_AGENTS,
   PRESET_MESSAGES,
   PROFILE_META,
   PROJECTS,
@@ -271,8 +272,8 @@ export function PortfolioV3Client({ github }: { github: GitHubTelemetry }) {
         ? "Co-founder at NORIA. I architect multi-tenant platforms, CRM automation, and custom APIs ready for real customers."
         : "Co-fundador da NORIA. Projeto plataformas multi-tenant, automações no WhatsApp e APIs sob medida em operação."
       : isEn
-        ? "Co-founder at NORIA & Software Engineering @ UniVassouras. Shipping Java 25, Python/FastAPI, Next.js 15, and MCP servers."
-        : "Co-fundador @ NORIA e Engenharia de Software (UniVassouras). Entregando Java 25, Python/FastAPI, Next.js 15 e servidores MCP.";
+        ? "Co-founder at NORIA & Software Engineering @ UniVassouras. Live NORIA, Clareza with Open Finance, and a multi-agent AI studio — Java 25, Python/FastAPI, Next.js 15, and MCP servers."
+        : "Co-fundador @ NORIA e Engenharia de Software (UniVassouras). NORIA em produção, Clareza com Open Finance e Estúdio IA multiagente — Java 25, Python/FastAPI, Next.js 15 e servidores MCP.";
 
   const quickPrompts = isEn
     ? [
@@ -302,6 +303,9 @@ export function PortfolioV3Client({ github }: { github: GitHubTelemetry }) {
           <nav className="v3-nav" aria-label={isEn ? "Main navigation" : "Navegação principal"}>
             <a href="#simulador-noria" className="v3-nav-link">
               {isEn ? "NORIA Demo" : "Simulador NORIA"}
+            </a>
+            <a href="#estudio-ia" className="v3-nav-link">
+              {isEn ? "AI Studio" : "Estúdio IA"}
             </a>
             <a href="#projetos" className="v3-nav-link">
               {isEn ? "Projects" : "Projetos"}
@@ -387,15 +391,37 @@ export function PortfolioV3Client({ github }: { github: GitHubTelemetry }) {
               <h1 className="v3-hero-title">{heroTitle}</h1>
               <p className="v3-hero-sub">{heroSubtitle}</p>
 
+              <ul className="v3-proof-strip" aria-label={isEn ? "Proof of work" : "Prova de trabalho"}>
+                <li><strong>NORIA</strong><span>{isEn ? "WhatsApp + AI SaaS in production" : "SaaS WhatsApp + IA em produção"}</span></li>
+                <li><strong>Clareza</strong><span>{isEn ? "Open Finance + MCP server" : "Open Finance + servidor MCP"}</span></li>
+                <li><strong>Estúdio IA</strong><span>{isEn ? "5 agents orchestrated via MCP" : "5 agentes orquestrados via MCP"}</span></li>
+              </ul>
+
               <div className="v3-hero-actions">
-                <a href="#simulador-noria" className="v3-btn-accent">
-                  <span>{isEn ? "Test NORIA Simulator" : "Testar Simulador NORIA"}</span>
+                <a href="#projetos" className="v3-btn-accent">
+                  <span>{isEn ? "See Projects" : "Ver Projetos"}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
-                <a href="#projetos" className="v3-btn-ghost">
-                  <span>{isEn ? "Architecture Cases" : "Estudos de Arquitetura"}</span>
+                <a href="#simulador-noria" className="v3-btn-ghost">
+                  <span>{isEn ? "Test NORIA Simulator" : "Testar Simulador NORIA"}</span>
+                </a>
+                <a href={PROFILE_META.githubUrl} target="_blank" rel="noopener noreferrer" className="v3-btn-ghost">
+                  <span>GitHub</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <a href="#contato" className="v3-btn-ghost">
+                  <span>{isEn ? "Contact" : "Contato"}</span>
                 </a>
               </div>
+
+              {lens === "recruiter" && (
+                <p className="v3-availability">
+                  <span className="v3-health-indicator" aria-hidden="true" />
+                  {isEn
+                    ? "Open to remote development internships, or roles that count toward my Software Engineering degree at UniVassouras."
+                    : "Aberto a estágio remoto em desenvolvimento, ou que conte horas para minha graduação em Engenharia de Software na UniVassouras."}
+                </p>
+              )}
             </div>
 
             {/* LIVE TELEMETRY MISSION CARD */}
@@ -446,6 +472,56 @@ export function PortfolioV3Client({ github }: { github: GitHubTelemetry }) {
         {/* SIMULADOR AO VIVO DA NORIA */}
         <NoriaSimulator lang={lang} />
 
+        {/* ESTÚDIO IA — TIME MULTIAGENTE */}
+        <section className="v3-section estudio-section" id="estudio-ia" aria-labelledby="estudio-heading">
+          <div className="v3-container">
+            <div className="v3-section-head">
+              <div>
+                <span className="v3-kicker">{isEn ? "Multi-Agent Operation" : "Operação Multiagente"}</span>
+                <h2 id="estudio-heading" className="v3-h2">
+                  {isEn ? "Estúdio IA: a 5-Agent Team via MCP" : "Estúdio IA: um time de 5 agentes via MCP"}
+                </h2>
+              </div>
+              <p className="v3-lead-muted">
+                {isEn
+                  ? "Two tracks — Dark Channels & Shorts and an AI Creative Agency for B2B — run by specialized agents with human approval at critical checkpoints."
+                  : "Duas frentes — Canais Dark & Shorts e Agência IA & Criativos B2B — tocadas por agentes especializados, com aprovação humana nos pontos críticos."}
+              </p>
+            </div>
+
+            <div className="estudio-flow" aria-hidden="true">
+              <span>{isEn ? "Personal assistant" : "Assistente pessoal"}</span>
+              <span className="estudio-flow-arrow">→</span>
+              <span>MCP Streamable HTTP</span>
+              <span className="estudio-flow-arrow">→</span>
+              <span>Paperclip</span>
+              <span className="estudio-flow-arrow">→</span>
+              <span>{isEn ? "5 agents" : "5 agentes"}</span>
+            </div>
+
+            <div className="estudio-grid">
+              {ESTUDIO_AGENTS.map((agent) => (
+                <article key={agent.id} className="estudio-card" onPointerMove={handleCardPointerMove}>
+                  <div className="estudio-card-icon"><Bot size={18} aria-hidden="true" /></div>
+                  <span className="v3-mono-label">{isEn ? agent.roleEn : agent.rolePt}</span>
+                  <h3>{agent.name}</h3>
+                  <p>{isEn ? agent.descEn : agent.descPt}</p>
+                </article>
+              ))}
+              <article className="estudio-card estudio-card-cta" onPointerMove={handleCardPointerMove}>
+                <div className="estudio-card-icon"><Sparkles size={18} aria-hidden="true" /></div>
+                <span className="v3-mono-label">{isEn ? "Architecture case" : "Estudo de caso"}</span>
+                <h3>{isEn ? "How the studio is wired" : "Como o estúdio é conectado"}</h3>
+                <p>{isEn ? "Agents, Paperclip, MCP bridge, and Obsidian memory — inspect the full architecture." : "Agentes, Paperclip, ponte MCP e memória no Obsidian — veja a arquitetura completa."}</p>
+                <Link href="/projetos/estudio-ia" className="v3-case-link">
+                  <span>{isEn ? "Inspect Architecture" : "Estudo de Caso"}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
+
         {/* BENTO GRID DE PROJETOS + ESTUDOS DE CASO */}
         <section className="v3-section" id="projetos" aria-labelledby="projects-heading">
           <div className="v3-container">
@@ -455,7 +531,7 @@ export function PortfolioV3Client({ github }: { github: GitHubTelemetry }) {
                   {isEn ? "Engineering Archive" : "Engenharia em Produção"}
                 </span>
                 <h2 id="projects-heading" className="v3-h2">
-                  {isEn ? "9 Systems with Architecture Deep-Dives" : "9 Sistemas com Arquitetura Clicável"}
+                  {isEn ? `${PROJECTS.length} Systems with Architecture Deep-Dives` : `${PROJECTS.length} Sistemas com Arquitetura Clicável`}
                 </h2>
               </div>
 

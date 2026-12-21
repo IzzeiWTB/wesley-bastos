@@ -43,7 +43,7 @@ export function HeroField3D({ lens }: { lens: Lens }) {
         antialias: true,
         powerPreference: "high-performance"
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1.5 : 2));
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
@@ -133,7 +133,7 @@ export function HeroField3D({ lens }: { lens: Lens }) {
         camera.position.x += (targetX - camera.position.x) * 0.05;
         camera.position.y += (2.4 - targetY - camera.position.y) * 0.05;
         camera.lookAt(0, -0.4, -1.5);
-        renderer.render(scene, camera);
+        if (!document.hidden) renderer.render(scene, camera);
 
         if (!reducedMotion) {
           frameId = requestAnimationFrame(renderLoop);

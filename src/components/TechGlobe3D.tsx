@@ -48,7 +48,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
 
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1.5 : 2));
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
       camera.position.set(0, 0, 7.2);
@@ -159,7 +159,7 @@ export function TechGlobe3D({ items, selectedName, onSelect }: TechGlobe3DProps)
 
       if (useWebGL && renderer && scene && camera && globeGroup) {
         globeGroup.rotation.set(rotX, rotY, 0);
-        renderer.render(scene, camera);
+        if (!document.hidden) renderer.render(scene, camera);
 
         sphereVectors.forEach((vec, idx) => {
           const btn = buttonRefs.current[idx];

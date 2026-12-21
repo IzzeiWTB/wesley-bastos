@@ -157,6 +157,24 @@ export const NORIA_SCENARIOS: NoriaScenario[] = [
   }
 ];
 
+
+export interface EstudioAgent {
+  id: string;
+  name: string;
+  rolePt: string;
+  roleEn: string;
+  descPt: string;
+  descEn: string;
+}
+
+export const ESTUDIO_AGENTS: EstudioAgent[] = [
+  { id: "ceo", name: "CEO Estrategista", rolePt: "Estratégia & foco", roleEn: "Strategy & focus", descPt: "Define prioridades, valida metas e decide onde o time concentra energia a cada ciclo.", descEn: "Sets priorities, validates goals, and decides where the team focuses each cycle." },
+  { id: "cmo", name: "CMO Growth", rolePt: "Pesquisa & growth", roleEn: "Research & growth", descPt: "Minera referências, tendências e oportunidades de distribuição para as duas frentes.", descEn: "Mines references, trends, and distribution opportunities for both tracks." },
+  { id: "cto", name: "CTO Produtor", rolePt: "Produção & engenharia", roleEn: "Production & engineering", descPt: "Transforma briefings em entregáveis: vídeo programático, automações e ferramentas.", descEn: "Turns briefs into deliverables: programmatic video, automations, and tooling." },
+  { id: "cfo", name: "CFO QA Compliance", rolePt: "Qualidade & conformidade", roleEn: "Quality & compliance", descPt: "Audita padrão técnico, custos e regras antes de qualquer publicação ou entrega.", descEn: "Audits technical standards, costs, and rules before anything ships." },
+  { id: "sdr", name: "SDR B2B", rolePt: "Prospecção B2B", roleEn: "B2B prospecting", descPt: "Mapeia prospects locais e prepara abordagens e demos com aprovação humana.", descEn: "Maps local prospects and prepares outreach and demos with human approval." }
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     slug: "noria",
@@ -330,6 +348,92 @@ export const PROJECTS: ProjectItem[] = [
         tech: "Streamable HTTP · JSON-RPC",
         summaryPt: "Expõe resumo_financeiro, simular_compra e registrar_lancamento com chave própria e zero comandos de exclusão.",
         summaryEn: "Exposes summary, purchase simulation, and additive logging with an isolated token and zero delete operations."
+      }
+    ]
+  },
+  {
+    slug: "estudio-ia",
+    featured: false,
+    category: "ia",
+    stack: [
+      "Agentes de IA",
+      "MCP Streamable HTTP",
+      "Paperclip",
+      "Orquestração Multiagente",
+      "Obsidian",
+      "HyperFrames + FFmpeg"
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    repoPrivate: true,
+    pt: {
+      name: "Estúdio IA — Time Multiagente Orquestrado via MCP",
+      shortName: "Estúdio IA",
+      categoryLabel: "IA Multiagente & MCP",
+      visibility: "Operação Privada",
+      pitch:
+        "Estúdio de conteúdo e criativos operado por 5 agentes especializados (CEO, CMO, CTO, CFO/QA e SDR) orquestrados via MCP Streamable HTTP, com duas frentes: Canais Dark & Shorts e Agência IA & Criativos B2B.",
+      problem:
+        "Produzir conteúdo e criativos B2B de forma consistente exige pesquisa, produção, revisão de qualidade e prospecção ao mesmo tempo — gargalo clássico de operação solo.",
+      solution:
+        "Time multiagente com papéis claros e aprovação humana nos pontos críticos, conectado por um servidor MCP próprio que expõe status, tarefas e aprovações de forma segura para o assistente pessoal.",
+      bullets: [
+        "5 agentes com papéis definidos: CEO Estrategista, CMO Growth, CTO Produtor, CFO QA Compliance e SDR B2B",
+        "Frente A — Canais Dark & Shorts: pesquisa de referências e produção programática de vídeo 9:16",
+        "Frente B — Agência IA & Criativos B2B: prospecção local, demos e criativos sob demanda",
+        "Servidor MCP Streamable HTTP próprio integrando o estúdio ao assistente pessoal, sem expor dados internos"
+      ]
+    },
+    en: {
+      name: "Estúdio IA — Multi-Agent Team Orchestrated via MCP",
+      shortName: "Estúdio IA",
+      categoryLabel: "Multi-Agent AI & MCP",
+      visibility: "Private Operation",
+      pitch:
+        "Content and creative studio run by 5 specialized agents (CEO, CMO, CTO, CFO/QA, and SDR) orchestrated over Streamable HTTP MCP, across two tracks: Dark Channels & Shorts and an AI Creative Agency for B2B.",
+      problem:
+        "Shipping content and B2B creatives consistently requires research, production, quality review, and prospecting at once — the classic solo-operator bottleneck.",
+      solution:
+        "A multi-agent team with clear roles and human approval at critical checkpoints, wired through a custom MCP server that safely exposes status, tasks, and approvals to a personal assistant.",
+      bullets: [
+        "5 agents with defined roles: CEO Strategist, CMO Growth, CTO Producer, CFO QA Compliance, and SDR B2B",
+        "Track A — Dark Channels & Shorts: reference mining and programmatic 9:16 video production",
+        "Track B — AI Agency & B2B Creatives: local prospecting, demos, and on-demand creatives",
+        "Custom Streamable HTTP MCP server connecting the studio to a personal assistant without exposing internals"
+      ]
+    },
+    architectureNodes: [
+      {
+        id: "agents",
+        label: "5 Agentes Especializados",
+        layer: "Time Multiagente",
+        tech: "CEO · CMO · CTO · CFO/QA · SDR",
+        summaryPt: "Papéis separados de estratégia, growth, produção, qualidade e prospecção, cada um com escopo e entregáveis próprios.",
+        summaryEn: "Separate strategy, growth, production, quality, and prospecting roles, each with its own scope and deliverables."
+      },
+      {
+        id: "paperclip",
+        label: "Paperclip",
+        layer: "Gestão da Operação",
+        tech: "Projetos · Tarefas · Aprovações",
+        summaryPt: "Centraliza projetos das duas frentes, tarefas por agente e aprovações humanas antes de publicar ou abordar clientes.",
+        summaryEn: "Centralizes both tracks' projects, per-agent tasks, and human approvals before publishing or outreach."
+      },
+      {
+        id: "mcp-bridge",
+        label: "Servidor MCP (Streamable HTTP)",
+        layer: "Integração Segura",
+        tech: "JSON-RPC · Bearer",
+        summaryPt: "Expõe status e operações do estúdio para o assistente pessoal com autenticação, sem abrir dados internos ao público.",
+        summaryEn: "Exposes studio status and operations to a personal assistant with authentication, without opening internals to the public."
+      },
+      {
+        id: "obsidian",
+        label: "Obsidian Vault",
+        layer: "Memória & Diretrizes",
+        tech: "Plano-Mestre · Log Semanal",
+        summaryPt: "Base de conhecimento versionada com plano, ofertas, diretrizes e registro semanal que orienta todos os agentes.",
+        summaryEn: "Versioned knowledge base with plan, offers, directives, and weekly log guiding every agent."
       }
     ]
   },
@@ -908,7 +1012,7 @@ export const TECH_CONSTELLATION: TechNode[] = [
   { name: "Next.js 15 + Vercel", category: "Frontend & Serverless", usage: "App Router, ISR com cache de API, rotas /api/status e /api/chat, OpenGraph dinâmico e deploys contínuos.", projects: ["Portfólio V3", "App Extração", "Sua Loja"] },
   { name: "Python + FastAPI", category: "Backend & Automação", usage: "APIs assíncronas de alta performance, WebSockets, pipelines multimodais de IA e raspagem.", projects: ["App Extração", "TransFlow", "Chat Redis", "Projeto Dark"] },
   { name: "WhatsApp Oficial + IA", category: "Produto B2B em Produção", usage: "Central multi-número da NORIA com atendimento 24/7 (< 30s), transcrição de áudio e handoff humanizado.", projects: ["NORIA", "Projeto-MCP-N8N"] },
-  { name: "Protocolo MCP", category: "IA & Agentes", usage: "Exposição padronizada de ferramentas para agentes de IA atuarem no WhatsApp e integrarem credenciais no n8n.", projects: ["Clareza", "Projeto-MCP-N8N"] },
+  { name: "Protocolo MCP", category: "IA & Agentes", usage: "Exposição padronizada de ferramentas para agentes de IA atuarem no WhatsApp e integrarem credenciais no n8n.", projects: ["Clareza", "Estúdio IA", "Projeto-MCP-N8N"] },
   { name: "TypeScript", category: "Linguagem & Segurança", usage: "Tipagem estrita entre camadas de interface, contratos de API e integração com bancos e gateways.", projects: ["NORIA", "Portfólio V3", "App Extração", "Sua Loja"] },
   { name: "Three.js WebGL", category: "Gráficos & UI", usage: "Campo topológico interativo e esfera de constelação tecnológica com fallback Canvas 2D.", projects: ["Portfólio V3"] },
   { name: "Neon PostgreSQL", category: "Banco Relacional", usage: "Persistência serverless escalável para transações e métricas financeiras no projeto Clareza.", projects: ["Clareza"] },
@@ -981,8 +1085,8 @@ export const TIMELINE: TimelineItem[] = [
     periodPt: "2025 – Atual",
     periodEn: "2025 – Present",
     highlight: true,
-    pt: { title: "Co-Fundador @ NORIA & Full-Stack", org: "noriasync.com.br · Clareza · LeilõesCaixa", desc: "SaaS B2B de WhatsApp + IA em operação, Java 25 + MCP, Next.js e backends assíncronos." },
-    en: { title: "Co-Founder @ NORIA & Full-Stack", org: "noriasync.com.br · Clareza · LeilõesCaixa", desc: "Live B2B WhatsApp + AI SaaS, Java 25 + MCP, Next.js, and event-driven Python backends." }
+    pt: { title: "Co-Fundador @ NORIA & Full-Stack", org: "noriasync.com.br · Clareza · Estúdio IA", desc: "SaaS B2B de WhatsApp + IA em operação, Java 25 + MCP, time multiagente e backends assíncronos." },
+    en: { title: "Co-Founder @ NORIA & Full-Stack", org: "noriasync.com.br · Clareza · Estúdio IA", desc: "Live B2B WhatsApp + AI SaaS, Java 25 + MCP, multi-agent team, and event-driven Python backends." }
   }
 ];
 
