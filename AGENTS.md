@@ -4,7 +4,7 @@ Contexto técnico do repositório do portfólio oficial na Vercel (**`https://we
 
 ## 1. Stack & Arquitetura
 - **Framework:** Next.js 15 App Router + React 19 + TypeScript.
-- **3D WebGL:** `three` empacotado localmente (`src/components/HeroCanvas.tsx` e `src/components/TechGlobe3D.tsx`, ambos com fallback 2D).
+- **3D WebGL:** `three` empacotado localmente (`src/components/HeroField3D.tsx` e `src/components/TechGlobe3D.tsx`, ambos com fallback 2D).
 - **Dados & Telemetria ISR:** `src/data/portfolio.ts` + `src/lib/github.ts` (`export const revalidate = 3600` em `src/app/page.tsx` buscando repositórios públicos de `IzzeiWTB` com fallback seguro).
 - **Concierge IA (`/api/chat`):** `src/app/api/chat/route.ts` + `src/lib/concierge.ts` + `src/components/ConciergeWidget.tsx` (usa **Gemini 2.5 Flash** se `GEMINI_API_KEY` estiver configurada na Vercel; caso contrário responde via base verificada `verified-kb`).
 - **OpenGraph & Analytics:** `src/app/opengraph-image.tsx` (`1200×630` PNG dinâmico) + `@vercel/analytics/next` em `src/app/layout.tsx`.
@@ -34,4 +34,5 @@ npm run start   # servidor local de produção
   - **Simulador ao vivo da NORIA** (`src/components/NoriaSimulator.tsx`) + **9 páginas `/projetos/[slug]`** com `ArchitectureExplorer` clicável e `/projetos/[slug]/opengraph-image`.
   - **Telemetria ao vivo (`/api/status`)** + GitHub ISR (`src/lib/github.ts`) + Concierge IA bilíngue (`/api/chat`).
   - Verificado `HTTP 200` em `/`, `/projetos/noria`, `/projetos/noria/opengraph-image`, `/api/status`, `/api/chat` e `/curriculo.pdf`, com prints desktop (`1440×900`) e mobile (`390×844`) validados.
-- **Opcional agora:** adicionar `GEMINI_API_KEY` nas Environment Variables do projeto `wesley-bastos` na Vercel e atualizar os links do LinkedIn/GitHub/CV para `https://wesley-bastos.vercel.app`.
+- **Sincronização de links & CV concluída:** `public/curriculo.pdf` (`339624` bytes, 1 página A4), `LINKEDIN_COMPLETO.md`, `IzzeiWTB/IzzeiWTB` `README.md` (`df75cfa`) e LinkedIn (`Sobre` + `Em destaque`) atualizados para apontar para `https://wesley-bastos.vercel.app`.
+- **Opcional agora:** adicionar `GEMINI_API_KEY` nas Environment Variables do projeto `wesley-bastos` na Vercel.
